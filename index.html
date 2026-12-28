@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Biology Quiz Game</title>
+<meta name="claude:search" content="A biology revision quiz game in Arabic covering nine chapters. Players answer multiple choice, fill in the blank and correct the word questions, keep score and retry mistakes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f2f2f7;--card:#fff;--ink:#1c1c1e;--line:#d8d8de;--main:#18794e;--on:#fff;--ok:#d6f5df;--no:#ffdedd;--glass:rgba(242,242,247,.72);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--line:#38383a;--main:#30d158;--on:#00210b;--ok:#153d22;--no:#4a1f1f;--glass:rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--line:#38383a;--main:#30d158;--on:#00210b;--ok:#153d22;--no:#4a1f1f;--glass:rgba(0,0,0,.7);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:40rem;margin:auto;padding:1rem}h1{margin:0;font-size:2.25rem;line-height:1.1;letter-spacing:-.022em}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:.7rem 1rem;min-height:44px}
+button{cursor:pointer;touch-action:manipulation;transition:transform .35s cubic-bezier(.2,.9,.3,1),background-color .2s}
+button:enabled:active{transform:scale(.97);transition-duration:.1s}
+button:focus-visible,input:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.go{background:var(--main);color:var(--on);border-color:transparent;font-weight:600}
+.hero{padding:1.5rem .25rem 1rem}.hero p{margin:.4rem 0 0;opacity:.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.75rem}.grid button{text-align:right;line-height:1.4;padding:1rem;border-radius:20px;font-weight:600}
+.grid b{display:block;font-size:1.75rem;color:var(--main);letter-spacing:-.02em}.grid small{display:block;font-weight:400;opacity:.6}
+.bar{position:sticky;top:env(safe-area-inset-top,0);z-index:2;display:flex;align-items:center;gap:.75rem;padding:.6rem 0;background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+progress{flex:1;height:8px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--main)}progress::-moz-progress-bar{background:var(--main)}
+.meta{opacity:.6;font-size:.9rem;letter-spacing:.01em}.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.q{background:var(--card);border-radius:22px;padding:1.4rem;font-size:1.35rem;line-height:1.6;font-weight:700}u{text-underline-offset:6px;text-decoration-color:var(--main)}
+.opt,input{display:block;width:100%;margin:.6rem 0;text-align:right}.opt:disabled{cursor:default}.ok{background:var(--ok);border-color:var(--main)}.no{background:var(--no);border-color:#ff453a}
+.score{font-size:4.5rem;font-weight:700;letter-spacing:-.03em;text-align:center}
+.view{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:enabled:active{transform:none}.view{animation:none}}
+@media(prefers-reduced-transparency:reduce){.bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-contrast:more){button,input,.q{border:2px solid var(--ink)}.bar{background:var(--bg)}}
+</style>
+<main id="app"></main>
+<script>
+// Multiple choice: chapter|question|correct|wrong...   Typed: chapter|question|=answer;other accepted
+const D=`1|أيّ شوكيات الجلد الآتية يُعد حيوانًا جالسًا في طور من حياته؟|زنابق البحر|خيار البحر|نجم البحر الهش|قنفذ البحر
+1|ما الوظائف الثلاث التي تقوم بها القدم الأنبوبية؟|تغذٍّ، تنفس، حركة|تكاثر، تغذٍّ، تنفس|تغذٍّ، تنفس، تنظيم عصبي|نمو جنيني، تكاثر، تنفس
+1|أيّ مما يأتي مرتبط بثانوية الفم؟|الحبليات|المفصليات|الديدان الحلقية|الرخويات
+1|أيّ مما يأتي له علاقة بحماية شوكيات الجلد؟|هيكل داخلي، ملاقط، أشواك|مصفاة، لوامس، هيكل داخلي|نظام وعائي مائي، حوصلة، ملاقط|هيكل خارجي، ملاقط، أشواك
+1|من الفروق الرئيسة بين اليرقة والبالغ في شوكيات الجلد:|لليرقة تناظر جانبي، وللبالغ شعاعي|اليرقة بدائية الفم والبالغ ثانوي الفم|اليرقة ثانوية الفم والبالغ بدائي الفم|لليرقة تناظر شعاعي، وللبالغ جانبي
+1|أيّ شوكيات الجلد لها شجرة تنفسية كثيرة التفرعات؟|خيار البحر|نجم البحر|زنابق البحر|قنفذ البحر
+1|أيّ مما يأتي يوجد في الحبليات خلال فترة من حياتها؟|حبل شوكي ظهري أنبوبي، حبل ظهري، جيوب بلعومية، ذيل خلف شرجي|جهاز وعائي مائي، حبل ظهري، جيوب بلعومية، ذيل خلف شرجي|قميص، جيوب بلعومية، حبل شوكي ظهري، ذيل خلف شرجي|أقدام أنبوبية، حبل ظهري، جيوب بلعومية، ذيل خلف شرجي
+1|ما الوظيفة الرئيسة للذيل خلف الشرجي؟|الحركة|الدوران|الهضم|المرونة
+1|أيّ الصفات تنطبق على بخاخ البحر البالغ؟|له صفة واحدة فقط من صفات الحبليات|له تناظر جانبي|له مظهر السهيم البالغ|حيوان مفترس نشط
+1|ماذا تفرز القناة الداخلية في اللافقاريات الحبلية؟|البروتين المماثل لهرمون الغدة الدرقية|المخاط|الحبل الظهري|الجيوب البلعومية
+1|في ماذا تشترك شوكيات الجلد والحبليات؟|ثانوية الفم|لهما جيوب بلعومية|بدائية الفم|تجويف جسمي كاذب
+1|أيّ التراكيب يمكن أن يكوّن الغدة الدرقية؟|القناة الداخلية|الحبل الشوكي الظهري الأنبوبي|الحبل الظهري|الجيوب البلعومية
+1|أيّ صفات الحبليات مكّن الحيوانات الكبيرة من التخصص؟|الحبل الظهري|الحبل الشوكي الظهري|الجيوب البلعومية|الذيل خلف الشرجي
+2|إطلاق ذكر الأسماك والأنثى أمشاجهما أحدهما قريبًا من الآخر في الماء هي: ____|=وضع البيض
+2|____ هو حجرة القلب التي تستقبل الدم من الجسم.|=الأذين
+2|____ مجموعة من الخلايا في الفقاريات تنمو من الحبل العصبي.|=العرف العصبي
+2|التراكيب الصغيرة المسطحة التي تغطي أجسام الأسماك تسمى ____|=القشور
+2|أي تركيب يسمح للأسماك بالتحكم في عمق غوصها؟|مثانة العوم|غطاء الخياشيم|الخط الجانبي|الفكوك
+2|أي تكيف يجعل من الأسماك مخلوقات مفترسة؟|الفكوك|الزعانف المزدوجة|القشور|الخياشيم
+2|أي مما يأتي من صفات أسماك القرش؟|فكوك، هيكل غضروفي، خط جانبي|عديمة الفكوك، هيكل غضروفي، خط جانبي|عديمة الفكوك، هيكل عظمي، زعانف شعاعية|فكوك، هيكل عظمي، مثانة عوم
+2|أي مما يأتي عديم الأطراف؟|السيسيليا السوداء|السلمندر|الضفدع|السحلية
+2|ماذا تستعمل البرمائيات للمحافظة على اتزانها المائي؟|الكلى|الأغشية الرامشة|أغشية الطبلة|مثانات العوم
+2|أي مما يأتي ليس مرتبطًا مع أبي ذنيبة؟|الرئات|الذيل|الخياشيم|التغذية النباتية
+3|صحّح: توجد عدّة أغشية داخل *الدرع الظهرية*.|=البيضة الرهلية;البيضة الأمنيونية
+3|صحّح: الجزء البطني في درع السلحفاة يسمى *عضو جاكوبسون*.|=الدرع البطني;الدرع البطنية
+3|صحّح: *الدرع البطنية* مسؤولة عن حاسة الشم في الأفاعي.|=عضو جاكوبسون
+3|صحّح: الجزء الظهري لدرع السلحفاة يسمى *البيضة الأمنيونية*.|=الدرع الظهري;الدرع الظهرية
+3|أيّ الجمل خاطئة فيما يتعلق بتنفس الزواحف؟|في الشهيق تنبسط عضلات القفص الصدري|تستعمل معظم الزواحف الرئات|في الزفير تنبسط عضلة جدار الجسم|مساحة سطح رئاتها أكبر من البرمائيات
+3|أيّ تراكيب الزواحف يوجد فيها حمض البوليك؟|المجمع|الرئتان|القلب|المعدة
+3|أيّ العبارات صحيحة فيما يتعلق بالطيور؟|عظامها خفيفة لأنها تحتوي تجاويف هوائية|قلبها من ثلاث حجرات|لها مثانة بولية|متغيرة درجة الحرارة
+3|أيّ مجموعة فيها مصطلح لا ينتمي إلى الأخرى؟|البيضة الأمنيونية، المذرق، الكلية، الأمنيون|البطين، الأذين، الدم المؤكسج، غير المؤكسج|الكلية، الفضلات النيتروجينية، حمض البوليك، المذرق|المخيخ، المخ، الأجزاء البصرية، النخاع
+3|تنتمي الكلية والمجمع إلى الجهاز:|الإخراجي|العصبي|الهضمي|التكاثري
+3|ما المنقار الذي يحتاج إليه طائر يتغذى على نباتات مائية؟|واسع وعريض|كبير على شكل مغرفة|حاد ومعقوف|طويل رفيع مدبب
+4|المح للطائر مثل ____ للثدييات.|=المشيمة
+4|فترة الحضانة للطائر مثل فترة ____ للثدييات.|=الحمل
+4|النواة للخلية مثل ____ للدماغ.|=القشرة المخية
+4|أيّ مما يأتي أقل ارتباطًا بالاتزان الداخلي في الثدييات؟|المخالب|الكلى|القلب|الغدد العرقية
+4|من وظائف الغدد الدهنية والعرقية وغدد الحليب:|المحافظة على الجلد والشعر، وتنظيم الحرارة، وإنتاج الحليب|التكاثر، والمحافظة على الجلد، وتنظيم الحرارة|تنظيم الحرارة، وإنتاج الحليب، والتكاثر|إنتاج الحليب، وتوصيل الأكسجين، والمحافظة على الجلد
+4|صحّح: الفيل مثال على *الثدييات الكيسية*.|=المشيمية;الثدييات المشيمية
+4|صحّح: في *الثدييات الأولية* ينمو الجنين داخل رحم الأنثى.|=المشيمية;الثدييات المشيمية
+4|صحّح: *للثدييات الأولية* جراب.|=الكيسية;للثدييات الكيسية;الثدييات الكيسية
+4|أيّ الثدييات من رتبة الحوتيات؟|الدلافين|القندس|الحمار الوحشي|عجل البحر
+4|ما فائدة نمو الصغير داخل الرحم؟|يقل احتمال افتراس الصغير|يولد الصغار أحياء|زيادة احتمال افتراسه|يكون مكتمل النمو عند الولادة
+4|أيّ الآتية ليس من الثدييات الكيسية؟|الإكيدنا|الأبوسوم|الكنغر|الولب
+4|أيّ مما يأتي ليس من خصائص منقار البط؟|قلب ثلاثي الحجرات|أقدام غشائية|وضع البيوض|كروموسومات صغيرة كالزواحف
+4|أيّ الثدييات حليبها أغنى بالبروتين؟ (جدول 1-3)|الأرنب|الدلفين|الفقمة|الحمار الوحشي
+5|تراكيب حاملة للأبواغ تشكّل تجمعًا متراصًا.|=الحامل البوغي;المخروط
+5|ساق سميكة تحت الأرض.|=الرايزوم
+5|نبات يعيش متعلقًا بنبات أو جسم آخر.|=النبات الهوائي
+5|أيّ الآتي من خصائص الحزازيات؟|أشباه الجذور|الأنسجة الوعائية|الأزهار|البذور
+5|أيّ التراكيب يحوي تجمعًا من محافظ الأبواغ؟|السعفة|الكيس البوغي|الساق|النصل
+5|أيّ الآتي لا يشكّل جزءًا من الخنشار؟|شبه الجذر|الرايزوم|البثرة|السعفة
+5|صحّح: *جذر* البذرة يزوّدها بالغذاء عندما تنمو.|=الفلقة
+5|صحّح: النبات الذي ينمو لعدة فصول هو *الرايزوم*.|=النبات المعمر;المعمر
+5|صحّح: تحوي *الزهرة* في المعرّاة البذور تراكيب التكاثر.|=المخاريط;المخروط
+5|أيّ الآتي يضم النباتات ذات الأوراق الإبرية أو الحرشفية؟|المخروطية|النيتوفايت|الزهرية|السيكادية
+5|ما الذي يصف أهمية انتشار البذور؟|يحدّ من التنافس بين الآباء والأبناء|تنتج جميع أنواع النباتات|تنشرها في الهواء فقط|تنتشر في الصحراء فقط
+6|ما النسيج الذي ينقل الماء والأملاح من الجذور إلى الأوراق؟|الخشب|البشرة|البرنشيمي|اللحاء
+6|أيّ المناطق تحوي خلايا تنقسم باستمرار؟|القمة النامية|النسيج الوعائي|النسيج الخارجي|المولد الجانبي
+6|أيّ الخلايا تقوم بالبناء الضوئي؟|البرنشيمية|الكولنشيمية|الإسكلرنشيمية|الشعيرات الجذرية
+6|ما الفرق بين النباتات البذرية اللازهرية والزهرية؟|وجود القصيبات والأوعية|الثغور في الجذور|كمية السكر في الجذور|تركيب الخلايا البرنشيمية
+6|ما الذي يصف الانتحاء الضوئي الموجب؟|ينمو النبات نحو الضوء|ينمو بعيدًا عن الضوء|ينمو نحو مركز الجاذبية|ينمو بعيدًا عن الجاذبية
+6|ما له دور في نقل الجبريلينات عبر النبات؟|النسيج الوعائي|الكامبيوم الفليني|الخلايا الحارسة|القمة النامية
+7|أيّ أعضاء الزهرة ينتج حبوب اللقاح؟|السداة|الكربلة|البتلات|السبلات
+7|ما الظروف التي تنتج أزهارًا في نباتات النهار القصير؟|الظلام أكثر من الضوء|الظلام أقل من الضوء|الظلام يساوي الضوء|الضوء والظلام غير مهمين
+7|أفضل وصف لإنتاج حبوب اللقاح في أزهار تلقحها الرياح:|كمية أكبر من حبوب اللقاح|كمية قليلة من حبوب اللقاح|حبوب لقاح أكبر حجمًا|كمية أكبر من الرحيق
+7|أيّ مما يأتي يصف أزهار ذوات الفلقة الواحدة؟|12 سبلة، 12 بتلة|4 سبلات، 4 بتلات|5 سبلات، 10 بتلات|4 سبلات، 8 بتلات
+7|أيّ الآتي لا يُعد جزءًا من البذرة؟|حبة اللقاح|الفلقة|الجنين|الإندوسبيرم
+7|ما الذي يصف جنين النباتات الزهرية؟|ثنائي المجموعة الكروموسومية|أحادي المجموعة|ثلاث طبقات من الخلايا|ثلاثي المجموعة
+7|من أيّ تركيب تنمو حبة اللقاح؟|البوغ الصغير|البويضة|الجنين|الإندوسبيرم
+7|ما الفترة غير النشطة للبذرة؟|الكمون|تعاقب الأجيال|الإخصاب|طول الفترة الضوئية
+8|صحّح: *النواة* تركيب يحيط بالخلية ويضبط ما يدخل ويخرج.|=الغشاء البلازمي
+8|صحّح: *للخلية البدائية النواة* عضيات محاطة بغشاء.|=حقيقية النواة;للخلية الحقيقية النواة;الخلية الحقيقية النواة
+8|صحّح: *العضيات* هي جزيئات البناء الأساسية في المخلوقات الحية.|=المركبات الكربونية;الجزيئات الكبيرة
+8|____ الجزيء التركيبي الأساسي للغشاء البلازمي.|=الدهون المفسفرة
+8|____ بروتينات ضرورية لنقل المواد خلال الغشاء البلازمي.|=البروتينات الناقلة;القنوات البروتينية
+8|____ خاصية تسمح لبعض المواد فقط بالدخول والخروج.|=النفاذية الاختيارية
+8|____ تخزن الفضلات.|=الفجوة;الفجوات
+8|____ تنتج رايبوسومات.|=النوية
+8|____ تولد طاقة للخلية.|=الميتوكندريا
+8|____ يوزع البروتينات في حويصلات.|=جهاز جولجي;جولجي
+8|أين تتوقع أن تجد الجدار الخلوي؟|خلية من شجر بلوط|خلية من جلد إنسان|خلية دم قطة|خلية كبد فأر
+8|ما الذي يزيد من سيولة طبقة الدهون المفسفرة المزدوجة؟|زيادة الأحماض الدهنية غير المشبعة|انخفاض الحرارة|زيادة البروتينات|زيادة الكولسترول
+8|أيّ مادة تقلل من طاقة التنشيط؟|المحفز|الأيون|المواد المتفاعلة|مادة الإنزيم المتفاعلة
+8|ما العناصر التي توجد في الأحماض الأمينية؟|الكربون والأكسجين|النيتروجين والكبريت فقط|الهيدروجين والفوسفور|الكبريت والأكسجين فقط
+8|ما الذي يربط الأحماض الأمينية بعضها ببعض؟|الروابط الببتيدية|الروابط الهيدروجينية|قوى فان درفال|الروابط الأيونية
+8|ما المادة التي لا تعد جزءًا من النيوكليوتيدات؟|الماء|الفوسفات|القاعدة النيتروجينية|السكر
+9|صحّح: *الذاتية التغذي* جزيء الطاقة في الخلية.|=ATP
+9|صحّح: دراسة تدفق الطاقة وتحولها تسمى *الطاقة*.|=الديناميكا الحرارية
+9|صحّح: توجد *الطاقة الحيوية* في أشكال كثيرة.|=الطاقة
+9|صحّح: التفاعلات التي تنتج الطاقة في الخلية تسمى *المخلوقات الذاتية التغذي*.|=عمليات الأيض;الأيض
+9|صحّح: تتحول الطاقة الضوئية إلى كيميائية خلال عملية *ضوء الشمس*.|=البناء الضوئي;عملية البناء الضوئي
+9|أيّ مما يأتي ليس من خصائص الطاقة؟|تتغير تلقائيًا من عشوائية إلى منظمة|لا تفنى ولا تستحدث إلا بمشيئة الله|القدرة على القيام بالعمل|توجد بأشكال عدة
+9|أيّ المخلوقات تعتمد على مصادر خارجية للمركبات العضوية؟|غير الذاتية التغذي|الذاتية التغذي|الذاتية الكيميائية|الذاتية الضوئية
+9|ما الذي تخزنه الخلايا وتطلقه مصدرًا رئيسًا للطاقة الكيميائية؟|ATP|ADP|NADP+|NADPH
+9|ما ناتج البناء الضوئي الذي يتحرر إلى البيئة؟|O2|CO2|H2O|NH3
+9|ما الغشاء الداخلي للبلاستيدة المنظم في أكياس مسطحة؟|الثايلاكويد|الميتوكندريا|الغمد|الحشوة
+9|ما مصدر طاقة بناء الكربوهيدرات في حلقة كالفن؟|ATP و NADPH|CO2 و ATP|H2O و NADPH|H2O و O2
+9|أيّ مما يأتي لا يعد من مراحل التنفس الخلوي؟|تخمر حمض اللاكتيك|التحلل السكري|حلقة كربس|سلسلة نقل الإلكترون
+9|ما الناتج من ارتباط الإلكترونات بالمستقبِل النهائي في سلسلة النقل؟|H2O|O2|CO2|CO
+9|في نهاية التحلل السكري، أين تُخزَّن معظم طاقة الجلوكوز؟|البيروفيت|أستيل CoA|ATP|NADH`.split('\n').map(l=>{const[c,q,...a]=l.split('|');return{c:+c,q,a}});
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const esc=s=>s.replace(/\*(.+?)\*/,'<u>$1</u>');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim().split(/\s+/).map(w=>w.replace(/^ال/,'')).join(' ');
+let set,i,score,wrong,timer;
+function home(){clearTimeout(timer);const names=['شوكيات الجلد والحبليات','الأسماك والبرمائيات','الزواحف والطيور','الثدييات','النباتات','تركيب النبات ووظائفه','الأزهار والتكاثر','الخلية','الطاقة في الخلية'];
+app.innerHTML=`<div class="hero"><h1>Biology Quiz Game</h1><p>Choose a chapter, or play a mixed round of 20.</p></div><div class="grid" dir="rtl">${names.map((t,k)=>`<button data-c="${k+1}"><b>${k+1}</b>${t}<small>${D.filter(x=>x.c==k+1).length} سؤال</small></button>`).join('')}</div><div class="row"><button class="go" data-c="m">Mixed 20</button><button data-c="a">All ${D.length} questions</button></div>`;
+app.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.c;start(c=='m'?mix(D).slice(0,20):mix(c=='a'?D:D.filter(x=>x.c==c)))});
+if(set&&i<set.length){const r=document.createElement('button');r.className='go';r.textContent=`Resume at question ${i+1}`;r.onclick=ask;$('.hero').append(r)}}
+function start(s){set=s;i=score=0;wrong=[];ask()}
+function ask(){if(i==set.length)return end();const x=set[i],typed=x.a[0][0]=='=';
+app.innerHTML=`<div class="bar" dir="ltr"><button id="h">Menu</button><progress aria-label="Progress" max="${set.length}" value="${i}"></progress></div><div class="view"><div class="meta" dir="ltr">Question ${i+1} of ${set.length}, score ${score}</div><p class="q" dir="rtl">${esc(x.q)}</p><div dir="rtl" id="o"></div><div id="f" aria-live="polite"></div></div>`;scrollTo(0,0);
+$('#h').onclick=home;const o=$('#o');
+if(typed){const ans=x.a[0].slice(1).split(';').concat(x.a.slice(1));o.innerHTML='<input aria-label="Your answer" placeholder="اكتب الإجابة"><button class="go">Check</button>';const inp=o.firstChild,btn=o.lastChild;
+const check=()=>{if(!inp.value.trim()||inp.disabled)return;const ok=ans.some(a=>norm(a)==norm(inp.value));inp.disabled=btn.disabled=true;inp.className=ok?'ok':'no';done(ok,ans[0],true)};btn.onclick=check;inp.onkeydown=e=>{if(e.key=='Enter')check()};inp.focus()}
+else mix(x.a).forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{o.querySelectorAll('button').forEach(k=>{k.disabled=true;if(k.textContent==x.a[0])k.className='opt ok'});if(t!=x.a[0])b.className='opt no';done(t==x.a[0],x.a[0])};o.append(b)})}
+function done(ok,right,typed){const x=set[i];$('#f').innerHTML=`<p dir="rtl">${ok?'✅ إجابة صحيحة':'❌ الإجابة: <b>'+right+'</b>'}</p><div class="row" dir="ltr"><button class="go" id="n">Continue</button>${!ok&&typed?'<button id="m">My answer was right</button>':''}</div>`;
+const next=r=>{r?score++:wrong.push(x);i++;ask()};timer=setTimeout(()=>next(ok),ok?1000:typed?4000:2500);$('#n').onclick=()=>{clearTimeout(timer);next(ok)};if($('#m'))$('#m').onclick=()=>{clearTimeout(timer);next(true)}}
+function end(){app.innerHTML=`<div class="score" dir="ltr">${score} / ${set.length}</div><p style="text-align:center">${score==set.length?'Full marks!':score>=set.length*.7?'Great work.':'Retry the ones you missed to lock them in.'}</p><div class="row">${wrong.length?'<button class="go" id="r">Retry mistakes</button>':''}<button id="h">Menu</button></div>`;$('#h').onclick=home;if($('#r'))$('#r').onclick=()=>start(mix(wrong))}
+addEventListener('touchstart',()=>{},{passive:true});
+home();
+</script>
+
+</body></html>
