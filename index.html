@@ -65,6 +65,43 @@ main:has(input.ok,.opt.ok)::after,main:has(input.no,.opt.no)::after{content:"";p
 #s{margin-top:1.4rem;background:none;box-shadow:none;border:2px solid #2d3730;color:var(--dim)}#s:active{box-shadow:none}
 .opt.ok,input.ok{animation:pop .25s var(--spring),ring .4s ease-out!important}.opt.ok::before{animation-duration:.25s}main:has(input.ok,.opt.ok):not(:has(input.no,.opt.no))::after{animation-duration:.4s}
 @media(prefers-reduced-motion:reduce){.opt.ok,input.ok{animation:none!important}}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem .8rem}.units h2{font-size:2rem;line-height:1.5;margin-top:.5rem}
+.pair .box#u{background:var(--key);color:var(--ink);box-shadow:0 6px 0 var(--edge)}.pair .box#u b{color:var(--main)}.pair .box#u::after{--i:var(--list);background:var(--main)}.pair .box#u:active{box-shadow:0 0 0 var(--edge)}
+.pair .box#u{justify-self:center;width:4.5rem;height:4.5rem;min-height:0;padding:0;border-radius:50%;grid-template-columns:auto;place-content:center}.pair .box#u b,.pair .box#u span{display:none}.pair .box#u::after{width:2rem;height:2rem}
+.pair .box[data-c="t"]{border:2px solid var(--main);box-shadow:0 6px 0 var(--deep)}.pair .box[data-c="t"]:active{box-shadow:0 0 0 var(--deep)}
+.pair .box#u::after{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'/%3E%3C/svg%3E")}
+.pair .box#u{display:flex;justify-content:center;align-items:center;gap:.6rem;width:auto;height:auto;min-height:48px;padding:.6rem 1.2rem;border-radius:14px}.pair .box#u span{display:inline;font-size:1.05rem}.pair .box#u::after{width:1.3rem;height:1.3rem}
+.pair .box#u{background:var(--main);color:var(--on);box-shadow:0 6px 0 var(--deep);font-weight:700}.pair .box#u::after{background:var(--on)}.pair .box#u:active{box-shadow:0 0 0 var(--deep)}
+.units{grid-template-columns:1fr;gap:.9rem}.uhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.4rem}.uhead h2{margin:0;font-size:1.7rem}.uhead button{padding:0 1.2rem;border-radius:99px;box-shadow:0 4px 0 var(--edge)}
+.units .box{grid-template-columns:2.6rem 1fr auto;align-items:center;align-content:center;gap:.8rem;min-height:4.4rem;padding:.6rem 1.1rem;border-radius:18px}.units .box b{font-size:1.9rem;text-align:center}.units .box small{font-size:.85rem;white-space:nowrap}
+#app #h,#app #back{display:flex;align-items:center;justify-content:center;justify-self:center;flex:none;width:48px;height:48px;min-height:48px;padding:0;gap:0;border-radius:50%;background:var(--key);box-shadow:0 4px 0 var(--edge);font-size:0}#app #h b{font-size:0}
+#app #h::before,#app #back::before{content:"";width:24px;height:24px;background:var(--main);-webkit-mask:var(--home) center/contain no-repeat;mask:var(--home) center/contain no-repeat}
+#app #h:active,#app #back:active{box-shadow:0 0 0 var(--edge)}
+:root{--home:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5'/%3E%3C/svg%3E")}
+.pair .box#u{margin-top:1.2rem;background:var(--key);color:var(--ink);border:2px solid var(--main);border-radius:99px;box-shadow:0 4px 0 var(--deep);font-weight:600;padding:.6rem 1.5rem}.pair .box#u::after{background:var(--main)}
+[data-u="1"]{--c:#a83c3c}[data-u="2"]{--c:#1f6f99}[data-u="3"]{--c:#8f7112}[data-u="4"]{--c:#96386a}[data-u="5"]{--c:#1f7a38}[data-u="6"]{--c:#177468}[data-u="7"]{--c:#62489f}[data-u="8"]{--c:#31569e}[data-u="9"]{--c:#9a5220}
+.units .box[data-u]{background:var(--key);border:2px solid var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 50%,#000)}.units .box[data-u] b{color:color-mix(in srgb,var(--c) 65%,#fff)}.units .box[data-u]:hover{background:color-mix(in srgb,var(--c) 10%,var(--key))}.units .box[data-u]:active{box-shadow:0 0 0 var(--edge)}
+.mini{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.2rem}.pair .mini .box#u{margin:0}
+.pair .box#k{display:flex;justify-content:center;align-items:center;gap:.6rem;min-height:48px;padding:.6rem 1.5rem;background:var(--key);color:var(--ink);border:2px solid var(--main);border-radius:99px;box-shadow:0 4px 0 var(--deep);font-weight:600}.pair .box#k span{font-size:1.05rem}.pair .box#k:active{box-shadow:0 0 0 var(--deep)}
+.pair .box#k::after{width:1.3rem;height:1.3rem;background:var(--main);--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M8 8h13v13H8zM16 4H3v13'/%3E%3C/svg%3E")}
+.card{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50vh;margin:1rem 0 1.5rem;padding:1.5rem;border:2px solid var(--main);border-radius:28px;background:var(--key);box-shadow:0 8px 0 var(--deep);font-size:clamp(1.5rem,6vw,2.1rem);font-weight:700;line-height:1.8}
+.cnav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.cnav button{min-height:3.8rem}.cnav button:disabled{opacity:.35}
+.mini{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:30rem){.chapters{gap:1.25rem;min-height:0;align-content:start}.chapters h1{font-size:clamp(3rem,17vw,4.5rem)}.pair{gap:1rem}.pair .box{min-height:5.2rem;padding:.7rem 1.1rem;gap:.7rem;border-radius:20px}.pair .box[data-c="m"]{min-height:6rem}.pair .box b{font-size:2.5rem}.pair .box span{font-size:1.1rem}.pair .box::after{width:1.8rem;height:1.8rem}
+.mini{margin-top:.4rem;gap:.7rem}.pair .mini .box#u,.pair .mini .box#k{width:100%;min-height:3.6rem;padding:.4rem;gap:.4rem;border-radius:16px}.pair .mini .box span{font-size:.9rem;line-height:1.4}.pair .mini .box::after{width:1.1rem;height:1.1rem}}
+@media(max-width:30rem) and (min-height:44rem){.chapters{min-height:85vh;align-content:center}}
+.pair .mini .box#u,.pair .mini .box#k{justify-self:stretch;width:100%}
+.pair .mini{grid-template-columns:minmax(0,16rem);justify-content:center;gap:.9rem}
+.pair .mini .box#u,.pair .mini .box#k{border-radius:99px}
+.pair .mini{margin-top:2.25rem}
+.pair .mini{grid-template-columns:minmax(0,1fr)}
+#app .pair .box::after{-webkit-mask:none;mask:none;width:3rem;height:3rem;border-radius:50%;background:var(--i) center/54% no-repeat var(--main)}
+#app .pair .box[data-c="m"]::after{background-color:#ffffff59}
+#app .pair .mini .box{justify-content:space-between;padding:.45rem .5rem .45rem .5rem;padding-inline-start:1.4rem;min-height:3.6rem}#app .pair .mini .box::after{width:2.5rem;height:2.5rem;flex:none}
+#app .pair .mini .box{border-color:#1f7a3d;box-shadow:0 4px 0 #12401f}#app .pair .mini .box:active{box-shadow:0 0 0 var(--edge)}
+@media(min-width:40rem){.pair .mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#app .pair .mini{grid-template-columns:repeat(2,minmax(0,1fr))}#app .pair .mini .box span{white-space:nowrap}
+@media(max-width:40rem){#app .pair .mini{gap:.6rem}#app .pair .mini .box{padding:.35rem;padding-inline-start:.7rem;gap:.3rem;min-height:3.1rem}#app .pair .mini .box span{font-size:clamp(.68rem,3.1vw,.9rem)}#app .pair .mini .box::after{width:1.8rem;height:1.8rem}}
 </style>
 <main id="app" dir="rtl" lang="ar"></main>
 <script>
@@ -219,9 +256,20 @@ if(KNOWN.has(k))return 0;return all.some(a=>near(words(input),words(a)))?1:0}
 let set,i,score,wrong,timer;
 const NAMES=['شوكيات الجلد والحبليات','الأسماك والبرمائيات','الزواحف والطيور','الثدييات','النباتات','تركيب النبات ووظائفه','الأزهار والتكاثر','الخلية','الطاقة في الخلية'];
 function home(){clearTimeout(timer);const left=set&&i<set.length;
-app.innerHTML=`<div class="view frame chapters"><div class="cell wide"><h1>اختبار<em>الأحياء</em></h1></div><div class="pair wide"><button class="box" data-c="m"><b>٢٠</b><span>جولة مختلطة</span></button><button class="box" data-c="t"><b>${TF.length.toLocaleString('ar-EG')}</b><span>صح أم خطأ</span></button><button class="box" data-c="a"><b>${D.length.toLocaleString('ar-EG')}</b><span>كل الأسئلة</span></button></div></div>`;
+app.innerHTML=`<div class="view frame chapters"><div class="cell wide"><h1>اختبار<em>الأحياء</em></h1></div><div class="pair wide"><button class="box" data-c="m"><b>٢٠</b><span>جولة مختلطة</span></button><button class="box" data-c="t"><b>${TF.length.toLocaleString('ar-EG')}</b><span>صح أم خطأ</span></button><button class="box" data-c="a"><b>${D.length.toLocaleString('ar-EG')}</b><span>كل الأسئلة</span></button><div class="mini"><button class="box" id="u" aria-label="اختبارات الوحدات" title="اختبارات الوحدات"><b>٩</b><span>اختبارات الوحدات</span></button><button class="box" id="k"><span>بطاقات الحقائق</span></button></div></div></div>`;
+$('#u').onclick=units;$('#k').onclick=()=>cards(0);
 app.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{const c=el.dataset.c;start(c=='m'?mix(D).slice(0,20):mix(c=='a'?D:D.filter(x=>x.c==c)))});
 }
+// unit number of each true/false statement, in order
+[6,2,9,8,3,7,5,8,3,3,1,8,2,7,4,8,9,4,5,8,3,1,6,2,9,7,3,7,4,9].forEach((u,k)=>TF[k].u=u);
+const inUnit=k=>D.filter(x=>x.c==k||x.u==k);
+function units(){clearTimeout(timer);const n=v=>v.toLocaleString('ar-EG');
+app.innerHTML=`<div class="view units"><div class="uhead"><h2>اختبارات الوحدات</h2><button id="back">الرئيسية</button></div>${NAMES.map((t,k)=>`<button class="box${k==8?' wide':''}" data-u="${k+1}"><b>${n(k+1)}</b><span>${t}</span><small>${n(inUnit(k+1).length)} سؤال</small></button>`).join('')}</div>`;scrollTo(0,0);
+$('#back').onclick=home;app.querySelectorAll('[data-u]').forEach(el=>el.onclick=()=>start(mix(inUnit(el.dataset.u))))}
+// flash cards: the true statements only
+function cards(k){clearTimeout(timer);const n=v=>v.toLocaleString('ar-EG');
+app.innerHTML=`<div class="view"><div class="top"><span class="num">${n(k+1)}/${n(TF.length)}</span><button id="h">الرئيسية</button></div><div class="card" aria-live="polite"><p>${TF[k].tf[0]}</p></div><div class="cnav"><button id="p" ${k?'':'disabled'}>السابق</button><button class="go" id="nx" ${k<TF.length-1?'':'disabled'}>التالي</button></div></div>`;
+$('#h').onclick=home;$('#p').onclick=()=>cards(k-1);$('#nx').onclick=()=>cards(k+1)}
 function start(s){set=s.map(deal);i=score=0;wrong=[];ask()}
 function ask(){clearTimeout(timer);if(i==set.length)return end();const x=set[i],typed=x.a[0][0]=='=';
 app.innerHTML=`<div class="view"><div class="frame play"><div class="top"><span class="num">${i+1}/${set.length}</span><button id="h">القائمة</button></div><div class="qbox"><p class="q">${esc(x.q)}</p></div><div class="ans" id="o"></div>${i<set.length-1?'<button id="s">تخطّي الآن</button>':''}<div class="prog"><i style="width:${i/set.length*100}%"></i></div></div><div id="f" aria-live="polite"></div></div>`;scrollTo(0,0);
