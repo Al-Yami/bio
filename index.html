@@ -110,6 +110,22 @@ body{min-height:0}
 #app>.view>.play{flex:1;display:flex;flex-direction:column}#app .qbox{flex:1;min-height:8rem}
 #app .card{flex:1;min-height:12rem}
 #app>.view.frame:not(.chapters):not(.play){justify-content:center;padding-top:0}}
+/* main round is the focal button: tag on top, number + title and icon share one row */
+#app .pair .box[data-c="m"]{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"tag tag tag" "num title icon";align-items:center;align-content:space-between;column-gap:1rem;row-gap:1.5rem;min-height:13rem;padding:1.4rem 1.5rem;border-radius:28px}
+.pair .box[data-c="m"] .tag{grid-area:tag;justify-self:start}
+#app .pair .box[data-c="m"] b{grid-area:num;font-size:5rem;line-height:1}
+#app .pair .box[data-c="m"] span{grid-area:title;text-align:right;font-size:clamp(1.15rem,5.4vw,1.9rem);line-height:1.4;white-space:nowrap}
+#app .pair .box[data-c="m"]::after{grid-area:icon;width:3.6rem;height:3.6rem}
+#app .pair .mini{margin-top:1.2rem}
+#app .pair .mini .box[data-c]{display:flex;align-items:center;border-radius:99px}
+.pair .tag{font-style:normal;font-weight:700;font-size:1.05rem;line-height:1.5;padding:.3rem 1.3rem;border-radius:99px;background:var(--on);color:var(--main)}
+@media(min-width:40.01rem){#app .pair .mini .box[data-c] span{font-size:1.05rem;font-weight:600}}
+/* home fills the whole screen: the green card takes the spare height */
+body:has(.chapters){min-height:0}
+#app:has(>.chapters){display:flex;flex-direction:column;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-block:1.2rem}
+#app>.view.chapters{flex:1;display:flex;flex-direction:column;min-height:0;gap:1.25rem}
+#app .chapters>.pair{flex:1;display:flex;flex-direction:column}
+#app .pair .box[data-c="m"]{flex:1 0 auto}
 </style>
 <main id="app" dir="rtl" lang="ar"></main>
 <script>
@@ -244,6 +260,87 @@ const TF=`الخشب هو نسيج وعائي ينقل الماء والأملا
 السبلات هي أوراق خضراء تحمي براعم الزهرة قبل تفتحها.#السبلات هي تراكيب تنتج حبوب اللقاح في الزهرة.
 فترة الحضانة للطائر مثل فترة الحمل للثدييات.#فترة الحضانة للطائر مثل فترة الرضاعة للثدييات.
 توجد الطاقة في أشكال كثيرة.#توجد الطاقة في شكل واحد فقط.`.split('\n').map(l=>({c:'t',tf:l.split('#'),q:'',a:['صح','خطأ']}));D.push(...TF);
+// extra question bank (kept apart from D so it does not repeat in the other rounds)
+const MC=[["يتكون قلب البرمائيات البالغة من:","ثلاث حجرات","حجرتين","أربع حجرات","خمس حجرات"],
+["أي مما يأتي ليس من خصائص منقار البط؟","قلب ثلاثي الحجرات","أقدام غشائية","القدرة على وضع البيوض","كروموسومات صغيرة تشبه ما لدى الزواحف"],
+["أي مما يأتي مرتبط بثانوية الفم؟","الحبليات","المفصليات","الديدان الحلقية","الرخويات"],
+["أي تراكيب الزواحف الآتية يوجد فيها حمض البوليك؟","المجمع","الرئتان","القلب","المعدة"],
+["ما العضية الخلوية المسؤولة عن إنتاج الطاقة (ATP) في الخلية؟","الميتوكندريا","الشبكة الإندوبلازمية","جهاز جولجي","الفجوة العصارية"],
+["ما الجزء الذي يمثل عضو التكاثر الذكري في الزهرة؟","السداة","الكربلة","البتلة","السبلة"],
+["ما وظيفة لواقط الأقدام (اللاقطات القدمية) في نجم البحر؟","الإمساك بالغذاء وإزالة المواد الغريبة","ضخ الماء","التنفس","الإخراج"],
+["أي أعضاء الزهرة الآتية ينتج حبوب اللقاح؟","السداة","البتلات","الكربلة","السبلات"],
+["أي مما يأتي يصف العلاقة بين الكربوهيدرات والدهون والبروتينات؟","جزيئات حيوية كبيرة (بوليمرات)","جزيئات غير عضوية","عناصر كيميائية","أملاح معدنية"],
+["تُستخدم أعضاء جاكوبسون في الأفاعي من أجل:","الشم وتحديد موقع الفريسة","السمع","الرؤية الليلية","حفظ التوازن"],
+["أي مما يأتي ليس مرتبطاً مع أبي ذنيبة؟","الرئات","الذيل","الخياشيم","التغذية النباتية"],
+["أي الثدييات الآتية من رتبة الحوتيات؟","الدلافين","القندس","الحمار الوحشي","عجل البحر"],
+["أي من الآتي لا يعد جزءاً من البذرة؟","حبة اللقاح","الفلقة","الجنين","الإندوسبيرم"],
+["يتكون قلب الأسماك من:","حجرتين","حجرة واحدة","ثلاث حجرات","أربع حجرات"],
+["أين تنتج الرايبوسومات؟","النوية","الثقب النووي","الشبكة الإندوبلازمية","المادة الكروماتينية"],
+["أي التراكيب الآتية تحمي عين الضفدع من الجفاف على اليابسة وتحت الماء؟","الغشاء الرامش","غشاء الطبلة","القرنية الصلبة","الجفن الخارجي"],
+["أي مما يأتي عديم الأطراف؟","السيسيليا السوداء","السلمندر","الضفدع","السحلية"],
+["أي من التراكيب الآتية يغطي جسم الطيور ويساعدها على الطيران والعزل الحراري؟","الريش","القشور","الحراشف","الشعر"],
+["أي الحجرات الآتية في الطيور تعمل على طحن الطعام؟","القانصة","الحوصلة","المريء","المجمع"],
+["أي الآتي لا يشكل جزءاً من الخنشار؟","شبه الجذر","الرايزوم","البشرة","ورقة الخنشار أو السعفة"],
+["أي مما يأتي يعد من الفقاريات اللا فكية؟","الجلكي","القرش","السلمون","الراي"],
+["أي التراكيب الآتية يوجد في جميع شوكيات الجلد؟","الجهاز الوعائي المائي","الهيكل الخارجي","الحبل الظهري","الفكوك"],
+["أي من الآتي يُعدّ من خصائص الحزازيات؟","أشباه الجذور","الأنسجة الوعائية","الأزهار","البذور"],
+["أي تركيب يسمح للأسماك بالتحكم في عمق غوصها في البيئة المائية؟","مثانة العوم","غطاء الخياشيم","الخط الجانبي","الفكوك"],
+["تنتمي الكلية والمجمع إلى الجهاز:","الإخراجي","العصبي","الهضمي","التكاثري"],
+["أي مما يأتي أقل ارتباطاً مع الاتزان الداخلي في الثدييات؟","المخالب","الكلى","القلب","الغدد العرقية"],
+["أي تكيف يجعل من الأسماك مخلوقات مفترسة؟","الفكوك","الزعانف المزدوجة","القشور","الخياشيم"],
+["أي الغدد الآتية في الثدييات تفرز الحليب لتغذية الصغار؟","الغدد اللبنية","الغدد العرقية","الغدد الدهنية","الغدد اللعابية"],
+["أي مما يأتي يعد من الثدييات الأولية؟","آكل النمل الشوكي","الخفاش","الحوت","الكنغر"],
+["ما العضلة الموجودة في الثدييات فقط وتساعدها على التنفس؟","الحجاب الحاجز","عضلة القلب","عضلات الرقبة","عضلات البطن"],
+["أي الهرمونات النباتية الآتية يسبب استطالة الخلايا ونمو النبات؟","الأكسين","الإيثيلين","السايتوكاينين","الجبريلين"],
+["ما الوظيفة الرئيسة للذيل خلف الشرجي؟","الحركة","الدوران","المرونة","الهضم"],
+["أي الحواس الآتية تمكن الأسماك من اكتشاف التغيرات والذبذبات في الماء؟","الخط الجانبي","غطاء الخياشيم","مثانة العوم","الأغشية الرامشة"],
+["أي التراكيب الآتية تستعمله البرمائيات للمحافظة على اتزانها المائي؟","الكلى","الأغشية الرامشة","أغشية الطبلة","مثانات العوم"],
+["تسمى عملية انتقال الماء عبر الغشاء البلازمي من التركيز الأعلى إلى الأقل بالـ:","الخاصية الأسموزية","النقل النشط","البلعمة","الإخراج الخلوي"],
+["ما النسيج الوعائي المسؤول عن نقل الغذاء الجاهز (السكريات) في النبات؟","اللحاء","الخشب","البشرة","الكولنشيمية"],
+["أي الخلايا الآتية تقوم بعملية البناء الضوئي؟","الخلايا البرنشيمية","الخلايا الكولنشيمية","الخلايا الإسكلرنشيمية","الشعيرات الجذرية"],
+["شوكيات الجلد ذات صلة بالحبليات، أي الصفات الآتية تشتركان فيها؟","ثانوية الفم","لهما جيوب بلعومية","بدائية الفم","تجويف جسمي كاذب"],
+["أي الثدييات الآتية ليس من الثدييات الكيسية؟","الإكيدنا","الأبوسوم","الكنغر","الولب"],
+["ما نوع البيضة التي تتميز بوجود أغشية تحيط بالجنين وتحميه من الجفاف في الزواحف؟","البيضة الرهلية","البيضة الهلامية","البيضة العائمة","البيضة الكاذبة"]].map(([q,...a])=>({q,a}));
+const YN=[["غشاء الطبلة يمكّن البرمائيات من سماع الأصوات.",1],
+["أسماك القرش والراي من أمثلة الأسماك العظمية.",0],
+["تتميز الحبليات جميعها بوجود الحبل العصبي الظهري الأنبوبي في إحدى مراحل حياتها.",1],
+["الأقدام الأنبوبية هي أنابيب صغيرة مملوءة بسائل وتنتهي بممص كالفنجان.",1],
+["توجد الطاقة في أشكال كثيرة.",1],
+["الزواحف مخلوقات متغيرة درجة الحرارة ولها جلد جاف مغطى بحراشف.",1],
+["السبلات تحمي برعم الزهرة قبل تفتحه وغالباً ما تكون خضراء اللون.",1],
+["تسمى دراسة تدفق الطاقة وتحويلها من شكل إلى آخر بالديناميكا الحرارية.",1],
+["النواة تركيب يحيط بالخلية ويساعد على ضبط ما يدخل إلى الخلية أو يخرج منها.",0],
+["النقل النشط يحتاج إلى طاقة خلوية (ATP) لنقل المواد ضد تدرج التركيز.",1],
+["الغشاء الرامش هو غشاء يوجد في البرمائيات لحماية أعينها من الجفاف.",1],
+["البروتينات تتكون من وحدات بنائية أساسية تُسمى الأحماض الأمينية.",1],
+["العملية اللاهوائية هي عملية لا تتطلب وجود أكسجين.",1],
+["جميع الثدييات حيوانات ثابتة درجة الحرارة ولها شعر وغدد لبنية.",1],
+["شوكيات الجلد حيوانات ثانوية الفم ولها تناظر شعاعي في مرحلة البلوغ.",1],
+["عظام الطيور مجوفة ومليئة بالهواء لتقليل وزنها ومساعدتها على الطيران.",1],
+["الجزء البطني في درع السلحفاة يسمى أعضاء جاكوبسون.",0],
+["البتلات هي أوراق الزهرة الملونة التي تجذب الملقحات.",1],
+["تتكون الكربوهيدرات من وحدات أساسية تعرف بالأحماض الأمينية.",0],
+["هرمون الإيثيلين هو الهرمون النباتي الغازي الوحيد المسؤول عن إنضاج الثمار.",1],
+["تتميز الخلايا الكولنشيمية بجدران خلوية سميكة تمنح النبات دعامة ومرونة.",1],
+["اللحاء ينقل الغذاء المصنوع في الأوراق إلى أجزاء النبات المختلفة.",1],
+["العملية الهوائية تتطلب وجود الأكسجين وتنتج كمية أكبر من الطاقة مقارنة باللاهوائية.",1],
+["يوجد الجدار الخلوي في الخلايا النباتية فقط.",0],
+["فترة الحضانة للطائر مثل فترة الحمل للثدييات.",1],
+["قلب التماسيح يتكون من أربع حجرات مكتملة تماماً.",1],
+["المح للطائر مثل المشيمة للثدييات.",1],
+["تُعد الحيتان والدلافين من الثدييات المشيمية التي تنتمي إلى رتبة الحوتيات.",1],
+["الخشب هو نسيج وعائي ينقل الماء والأملاح من الجذور وحتى الأوراق في النبات.",1],
+["الكربلة هي عضو التكاثر الأنثوي في الزهرة.",1],
+["النبات الذي ينمو لعدة فصول هو الرايزوم.",0],
+["الحزازيات نباتات وعائية تتكاثر بالبذور.",0],
+["المصفاة هي فتحة يدخل الماء من خلالها للجهاز الوعائي المائي.",1],
+["غطاء الخياشيم يحمي الخياشيم في الأسماك العظمية ويساعد في ضخ الماء فوقها.",1],
+["الجزء الظهري لدرع السلحفاة يسمى الدرع الواقي (الظهري).",1],
+["الريش المحيطي في الطيور وظيفته الأساسية هي العزل الحراري فقط.",0],
+["جهاز جولجي وظيفته الأساسية هي تغليف البروتينات وتعديلها لتوزيعها داخل أو خارج الخلية.",1],
+["تتنفس البرمائيات البالغة بواسطة الخياشيم فقط.",0],
+["النبات الهوائي هو نبات يعيش متعلقاً على نبات أو جسم آخر.",1],
+["المجمع (المذرق) هي حجرة تستقبل الفضلات الغذائية والفضلات البولية والبيوض أو الحيوانات المنوية.",1]].map(([q,t])=>({q,yn:1,a:t?['صح','خطأ']:['خطأ','صح']}));
 // each round shows either the true statement or its false version
 const deal=x=>{if(!x.tf)return x;const t=Math.random()<.5;return{...x,q:x.tf[t?0:1],a:t?['صح','خطأ']:['خطأ','صح']}};
 const app=document.getElementById('app'),$=s=>app.querySelector(s);
@@ -264,9 +361,9 @@ if(KNOWN.has(k))return 0;return all.some(a=>near(words(input),words(a)))?1:0}
 let set,i,score,wrong,timer;
 const NAMES=['شوكيات الجلد والحبليات','الأسماك والبرمائيات','الزواحف والطيور','الثدييات','النباتات','تركيب النبات ووظائفه','الأزهار والتكاثر','الخلية','الطاقة في الخلية'];
 function home(){clearTimeout(timer);const left=set&&i<set.length;
-app.innerHTML=`<div class="view frame chapters"><div class="cell wide"><h1>اختبار<em>الأحياء</em></h1></div><div class="pair wide"><button class="box" data-c="m"><b>٢٠</b><span>جولة مختلطة</span></button><button class="box" data-c="t"><b>${TF.length.toLocaleString('ar-EG')}</b><span>صح أم خطأ</span></button><button class="box" data-c="a"><b>${D.length.toLocaleString('ar-EG')}</b><span>كل الأسئلة</span></button><div class="mini"><button class="box" id="u" aria-label="اختبارات الوحدات" title="اختبارات الوحدات"><b>٩</b><span>اختبارات الوحدات</span></button><button class="box" id="k"><span>بطاقات الحقائق</span></button></div></div></div>`;
+app.innerHTML=`<div class="view frame chapters"><div class="cell wide"><h1>اختبار<em>الأحياء</em></h1></div><div class="pair wide"><button class="box" data-c="m"><em class="tag">المعتمد</em><b>٨٠</b><span>أسئلة متنوعة</span></button><div class="mini"><button class="box" data-c="t"><span>صح أم خطأ</span></button><button class="box" data-c="a"><span>كل الأسئلة</span></button><button class="box" id="u" aria-label="اختبارات الوحدات" title="اختبارات الوحدات"><b>٩</b><span>اختبارات الوحدات</span></button><button class="box" id="k"><span>بطاقات الحقائق</span></button></div></div></div>`;
 $('#u').onclick=units;$('#k').onclick=()=>cards(0);
-app.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{const c=el.dataset.c;start(c=='m'?mix(D).slice(0,20):mix(c=='a'?D:D.filter(x=>x.c==c)))});
+app.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{const c=el.dataset.c;start(c=='m'?mix([...MC,...YN]):mix(c=='a'?D:D.filter(x=>x.c==c)))});
 }
 // unit number of each true/false statement, in order
 [6,2,9,8,3,7,5,8,3,3,1,8,2,7,4,8,9,4,5,8,3,1,6,2,9,7,3,7,4,9].forEach((u,k)=>TF[k].u=u);
@@ -281,10 +378,10 @@ $('#h').onclick=home;$('#p').onclick=()=>cards(k-1);$('#nx').onclick=()=>cards(k
 function start(s){set=s.map(deal);i=score=0;wrong=[];ask()}
 function ask(){clearTimeout(timer);if(i==set.length)return end();const x=set[i],typed=x.a[0][0]=='=';
 app.innerHTML=`<div class="view"><div class="frame play"><div class="top"><span class="num">${i+1}/${set.length}</span><button id="h">القائمة</button></div><div class="qbox"><p class="q">${esc(x.q)}</p></div><div class="ans" id="o"></div>${i<set.length-1?'<button id="s">تخطّي الآن</button>':''}<div class="prog"><i style="width:${i/set.length*100}%"></i></div></div><div id="f" aria-live="polite"></div></div>`;scrollTo(0,0);
-$('#h').onclick=home;if($('#s'))$('#s').onclick=()=>{set.splice(i,1);set.push(x);ask()};const o=$('#o');if(x.tf)o.className='ans two';
+$('#h').onclick=home;if($('#s'))$('#s').onclick=()=>{set.splice(i,1);set.push(x);ask()};const o=$('#o');const yn=x.tf||x.yn;if(yn)o.className='ans two';
 if(typed){const ans=x.a[0].slice(1).split(';');o.innerHTML='<input aria-label="إجابتك" placeholder="اكتب إجابتك هنا" autocomplete="off"><button class="go">تحقّق</button>';const inp=o.firstChild,btn=o.lastChild;
 const check=()=>{if(!inp.value.trim()||inp.disabled)return;const r=judge(inp.value,ans);inp.disabled=true;btn.remove();inp.className=r?'ok':'no';done(!!r,ans[0],true,r==1)};btn.onclick=check;inp.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();check()}}}
-else (x.tf?['صح','خطأ']:mix(x.a)).forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{o.querySelectorAll('button').forEach(k=>{k.disabled=true;if(k.textContent==x.a[0])k.className='opt ok'});if(t!=x.a[0])b.className='opt no';done(t==x.a[0],x.tf&&x.a[0]=='خطأ'?'خطأ، والعبارة الصحيحة: '+x.tf[0]:x.a[0])};o.append(b)})}
+else (yn?['صح','خطأ']:mix(x.a)).forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{o.querySelectorAll('button').forEach(k=>{k.disabled=true;if(k.textContent==x.a[0])k.className='opt ok'});if(t!=x.a[0])b.className='opt no';done(t==x.a[0],x.tf&&x.a[0]=='خطأ'?'خطأ، والعبارة الصحيحة: '+x.tf[0]:x.a[0])};o.append(b)})}
 function done(ok,right,typed,close){const x=set[i];if($('#s'))$('#s').remove();
 if(ok){timer=setTimeout(()=>{score++;i++;ask()},450);return}
 $('#f').innerHTML=`<p>${close?'صحيحة، والكتابة الدقيقة: <b>'+right+'</b>':ok?'إجابة صحيحة':'إجابة خاطئة. الصحيح: <b>'+right+'</b>'}</p>${!ok&&typed?'<button id="m">إجابتي صحيحة</button>':''}<button class="go" id="n">التالي</button>`;
